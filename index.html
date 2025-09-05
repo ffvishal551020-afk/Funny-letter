@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny Letter ✉️</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Comic Sans MS', cursive, sans-serif;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: background 1s;
+    }
+
+    /* Logo / Made by Vishal */
+    #logo-container {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+    }
+
+    #logo {
+        background: rgba(0,0,0,0.5);
+        color: #fff;
+        padding: 5px 15px;
+        border-radius: 5px;
+        font-family: 'Palatino', 'Palatino Linotype', 'Book Antiqua', serif;
+        font-weight: bold;
+        font-size: 1.2rem;
+        animation: glowBounce 2s infinite;
+        position: relative;
+        text-align: center;
+    }
+
+    @keyframes glowBounce {
+        0% { transform: translateY(0); text-shadow: 0 0 5px #fff, 0 0 10px #ffeb3b; }
+        50% { transform: translateY(-5px); text-shadow: 0 0 10px #fff, 0 0 20px #ffeb3b; }
+        100% { transform: translateY(0); text-shadow: 0 0 5px #fff, 0 0 10px #ffeb3b; }
+    }
+
+    /* Sparkles around logo */
+    .sparkle {
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: yellow;
+        border-radius: 50%;
+        opacity: 0;
+        animation: sparkleTwinkle linear infinite;
+    }
+
+    @keyframes sparkleTwinkle {
+        0%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(1); }
+        50% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1.5); }
+    }
+
+    /* Stars */
+    .star {
+        position: absolute;
+        width: 3px;
+        height: 3px;
+        background: yellow;
+        border-radius: 50%;
+        animation: twinkle 2s infinite;
+    }
+
+    @keyframes twinkle {
+        0%, 100% { opacity: 0.2; }
+        50% { opacity: 1; }
+    }
+
+    /* Envelope */
+    .envelope {
+        font-size: 4rem;
+        cursor: pointer;
+        transition: transform 0.3s;
+        position: relative;
+        z-index: 2;
+    }
+
+    .envelope:hover {
+        transform: scale(1.2) rotate(-5deg);
+    }
+
+    /* Letter */
+    .letter {
+        display: none;
+        margin-top: 15px;
+        width: 90vw;
+        max-width: 320px;
+        padding: 15px;
+        background: #fff8c6;
+        border-radius: 10px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        text-align: center;
+        animation: fadeIn 0.8s ease forwards;
+        z-index: 1;
+        position: relative;
+        word-wrap: break-word;
+        font-family: 'Palatino', 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    .letter h2 {
+        font-family: 'Palatino', 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    .letter p {
+        font-family: 'Palatino', 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px);}
+        to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Buttons */
+    .message-button {
+        display: none;
+        margin-top: 12px;
+        padding: 8px 16px;
+        background: #f9a825;
+        color: black;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background 0.3s;
+    }
+
+    .message-button:hover {
+        background: #f57f17;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        font-size: 0.95rem;
+        z-index: 2;
+    }
+
+    .nav-buttons button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 5px;
+        background: #f9a825;
+        color: black;
+        cursor: pointer;
+        transition: background 0.3s;
+        font-size: 0.9rem;
+    }
+
+    .nav-buttons button:hover {
+        background: #f57f17;
+    }
+
+    .page-number {
+        text-align: center;
+        color: black;
+        font-size: 1rem;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<!-- Logo with sparkles -->
+<div id="logo-container">
+    <div id="logo">Made By Vishal</div>
+</div>
+
+<!-- Stars -->
+<div id="stars"></div>
+
+<div>
+    <div class="envelope" id="envelope">✉️</div>
+    <div class="letter" id="letter">
+        <h2 id="title">Hey You!</h2>
+        <p id="message">Click the envelope to see your surprise 😜</p>
+        <button id="nextMessage" class="message-button">Next Message</button>
+        <button id="endPage" class="message-button">End</button>
+    </div>
+</div>
+
+<!-- Navigation Buttons and Page Number -->
+<div class="nav-buttons">
+    <button id="backPage">Back</button>
+    <div class="page-number" id="pageNumber">Page 1</div>
+    <button id="nextPage">Next</button>
+</div>
+
+<script>
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const messageEl = document.getElementById('message');
+    const titleEl = document.getElementById('title');
+    const nextMessage = document.getElementById('nextMessage');
+    const endPage = document.getElementById('endPage');
+    const pageNumber = document.getElementById('pageNumber');
+    const backPage = document.getElementById('backPage');
+    const nextPage = document.getElementById('nextPage');
+    const body = document.body;
+
+    const pages = [
+        { 
+            color: 'linear-gradient(135deg, #ffeb3b, #fdd835)', 
+            title: 'Page 1: Pregnant Ravi!', 
+            messages: [
+                "Ravi tu pregnant hua tha tab mithai nhi khilaya kuchh din mein tera bachcha aayega uske aane ke baad toh khilayega na?😋",
+                "Waise tune bataya nhi ki tere boyfriend kaHan ka hai aur uska naam kya hai ab apne bachche ko kya batayega ki papa ka nhi bata sakta?🤔",
+                "Aur Han thoda kam gand marwaya kro warna gufa ban jayega!😂"
+            ] 
+        },
+        { 
+            color: 'linear-gradient(135deg, #ff7043, #ff8a65)', 
+            title: 'Page 2: Prince beta!', 
+            messages: [
+                "Prince beta thoda padhai par bhi dhyan de do sirf ladki se baat krte rehne se ghar nhi chalta😌",
+                "Tu jitna bhi cream powder laga lo gora nhi banega kariya hi rahega😂",
+                "Aur Han Ravi ka gand thoda kam mara kro warna mat jayega wo🌚"
+            ] 
+        },
+        { 
+            color: 'linear-gradient(135deg, #ba68c8, #ce93d8)', 
+            title: 'Page 3: Sawan Kariyawa!', 
+            messages: [
+                "Sawan bhadwa tu kya padh rha hai? Kariya sala raat mein bahar nhi nikalna warna logon ko lagega bhoot bhatak rha hai😂",
+                "Aur thoda kam mutthi mara kro warna mar jayega be aur log kahenge mar gaya bhisdiwala💀",
+                "Aur gand mein kam ungli dala Krna warna gand mein lund lene ka aadat ho jayega jaise Ravi ko hua tha🤓"
+            ] 
+        }
+    ];
+
+    let currentPage = 0;
+    let msgIndex = 0;
+
+    function loadPage() {
+        body.style.background = pages[currentPage].color;
+        titleEl.textContent = pages[currentPage].title;
+        messageEl.textContent = "Click the envelope to see your surprise 😜";
+        nextMessage.style.display = 'none';
+        endPage.style.display = 'none';
+        envelope.style.transform = 'rotateY(0deg)';
+        letter.style.display = 'none';
+        pageNumber.textContent = `Page ${currentPage + 1}`;
+        msgIndex = 0;
+        backPage.style.display = currentPage === 0 ? 'none' : 'inline-block';
+    }
+
+    envelope.addEventListener('click', () => {
+        letter.style.display = 'block';
+        nextMessage.style.display = 'inline-block';
+        endPage.style.display = 'none';
+        envelope.style.transform = 'rotateY(180deg) rotate(-5deg)';
+        messageEl.textContent = pages[currentPage].messages[msgIndex];
+        msgIndex++;
+        if(msgIndex >= pages[currentPage].messages.length) {
+            nextMessage.style.display = 'none';
+            endPage.style.display = 'inline-block';
+        }
+    });
+
+    nextMessage.addEventListener('click', () => {
+        messageEl.textContent = pages[currentPage].messages[msgIndex];
+        msgIndex++;
+        if(msgIndex >= pages[currentPage].messages.length) {
+            nextMessage.style.display = 'none';
+            endPage.style.display = 'inline-block';
+        }
+    });
+
+    endPage.addEventListener('click', () => {
+        alert("Iss Page par Tumhara balatkar ho gaya, Next Page par jao😂");
+    });
+
+    backPage.addEventListener('click', () => {
+        currentPage = (currentPage - 1 + pages.length) % pages.length;
+        loadPage();
+    });
+
+    nextPage.addEventListener('click', () => {
+        currentPage = (currentPage + 1) % pages.length;
+        loadPage();
+    });
+
+    const starsContainer = document.getElementById('stars');
+    for(let i = 0; i < 50; i++){
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.top = Math.random() * window.innerHeight + 'px';
+        star.style.left = Math.random() * window.innerWidth + 'px';
+        star.style.width = star.style.height = (Math.random()*3 + 2) + 'px';
+        star.style.animationDuration = (Math.random()*3 + 1) + 's';
+        starsContainer.appendChild(star);
+    }
+
+    const logoContainer = document.getElementById('logo-container');
+    for(let i = 0; i < 8; i++){
+        const sparkle = document.createElement('div');
+        sparkle.classList.add('sparkle');
+        sparkle.style.setProperty('--x', `${Math.random()*40 - 20}px`);
+        sparkle.style.setProperty('--y', `${Math.random()*20 - 10}px`);
+        sparkle.style.animationDuration = `${Math.random()*1.5 + 1}s`;
+        logoContainer.appendChild(sparkle);
+    }
+
+    loadPage();
+</script>
+
+</body>
+</html>
